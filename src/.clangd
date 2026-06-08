@@ -1,0 +1,5 @@
+CompileFlags:
+  Add:
+    - -IC:/raylib/raylib/src
+    - -IC:/raylib/raylib/src/external
+    - -std=c++17
