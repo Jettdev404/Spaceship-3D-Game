@@ -1,8 +1,9 @@
 {
 	"folders": [
 		{
+			"name": "spaceship-3D-game",
 			"path": "."
-		}
+		},
 	],
 	"settings": {
 		"files.associations": {
