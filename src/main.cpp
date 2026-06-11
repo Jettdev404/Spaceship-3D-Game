@@ -11,8 +11,8 @@ int main() {
     Game game;
 
     Camera3D camera = Camera3D();
-    camera.position = {0, 10, 10};
-    camera.target = Vector3();
+    camera.position = {-4.0, 8.0, 6.0};
+    camera.target = {0.0, 0.0, -1.0};
     camera.up = {0, 1, 0};
     camera.fovy = 45.0;
     camera.projection = CAMERA_PERSPECTIVE;
