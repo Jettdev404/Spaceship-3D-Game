@@ -6,7 +6,6 @@ class Timer {
     Timer(int duration, bool repeat = false, bool autoStart = false);
     ~Timer();
     void Activate();
-    void Deactivate();
 
   private:
     int duration;
@@ -14,5 +13,6 @@ class Timer {
     bool active;
     bool repeat;
     bool autoStart;
+    void Deactivate();
     void Update();
 };

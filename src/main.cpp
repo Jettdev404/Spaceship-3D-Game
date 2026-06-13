@@ -24,7 +24,7 @@ int main() {
         BeginMode3D(camera);
 
         game.Draw();
-        game.HandleInput();
+        game.Update();
 
         EndMode3D();
         EndDrawing();

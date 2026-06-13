@@ -1,4 +1,3 @@
-#include <raylib.h>
 #include "spaceship.h"
 
 Spaceship::Spaceship() {

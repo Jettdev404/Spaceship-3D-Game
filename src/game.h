@@ -7,6 +7,7 @@ class Game {
     Game();
     ~Game();
     void Draw();
+    void Update();
     void HandleInput();
     void HandleScore();
 

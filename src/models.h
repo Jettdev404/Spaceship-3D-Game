@@ -4,7 +4,14 @@
 class Models {
   public:
     Models(Model model, Vector3 position, float speed, Vector3 direction = Vector3());
-    void Move();
+    ~Models();
+    void Move(float deltaTime);
+    void Update(float deltaTime);
+    void Draw();
 
-  private:
+  protected:
+    Model model;
+    Vector3 position;
+    float speed;
+    Vector3 direction;
 };
