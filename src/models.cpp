@@ -1,14 +1,17 @@
 #include "models.h"
+#include "raylib.h"
 
-Models::Models(Model model, Vector3 position, float speed, Vector3 direction) {
+Models::Models(Model model, Vector3 position, Vector3 rotationAxis, float rotationAngle, float speed, Vector3 direction) {
   this->model = model;
   this->position = position;
+  this->rotationAxis = rotationAxis;
+  this->rotationAngle = rotationAngle;
   this->speed = speed;
   this->direction = direction;
 }
 
 Models::~Models() {
-
+  
 }
 
 void Models::Move(float deltaTime) {
@@ -22,5 +25,5 @@ void Models::Update(float deltaTime) {
 }
 
 void Models::Draw() {
-  DrawModel(model, position, 1, WHITE);
+  DrawModelEx(model, position, rotationAxis, rotationAngle, {1, 1, 1}, WHITE);
 }

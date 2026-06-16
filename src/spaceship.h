@@ -1,5 +1,7 @@
 #pragma once
 #include <raylib.h>
+#include <vector>
+#include "models.h"
 
 class Spaceship {
   public:
@@ -9,9 +11,12 @@ class Spaceship {
     void MoveLeft();
     void MoveRight();
     void FireLaser();
+    std::vector<Models> lasers;
 
   private:
     Model player;
+    Model laser;
     Vector3 position;
     float moveSpeed;
+    float lastFireTime;
 };
