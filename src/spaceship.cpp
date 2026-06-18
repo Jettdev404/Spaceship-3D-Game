@@ -6,7 +6,7 @@ Spaceship::Spaceship() {
   laser = LoadModel("models/rupee.gltf");
   position = Vector3();
   moveSpeed = 5;
-  //lastFireTime = 0;
+  lastFireTime = 0;
 }
 
 Spaceship::~Spaceship() {

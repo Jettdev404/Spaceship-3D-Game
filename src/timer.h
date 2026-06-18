@@ -1,18 +1,21 @@
 #pragma once
 #include <raylib.h>
+#include <functional>
 
 class Timer {
   public:
-    Timer(int duration, bool repeat = false, bool autoStart = false);
+    Timer();
+    Timer(int duration, std::function<void()> callback, bool repeat = false, bool autoStart = false);
     ~Timer();
     void Activate();
+    void Update();
 
   private:
     int duration;
     int startTime;
+    bool autoStart;
     bool active;
     bool repeat;
-    bool autoStart;
     void Deactivate();
-    void Update();
+    std::function<void()> callback; 
 };

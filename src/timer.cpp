@@ -1,12 +1,16 @@
 #include "timer.h"
-#include "raylib.h"
 
-Timer::Timer(int duration, bool repeat, bool autoStart) {
+Timer::Timer() {
+
+}
+
+Timer::Timer(int duration, std::function<void()> callback, bool repeat, bool autoStart) {
   this->duration = duration;
   startTime = 0;
   active = false;
   this->repeat = repeat;
   this->autoStart = autoStart;
+  this-> callback = callback;
 
   if (autoStart) {
     Activate();
@@ -33,6 +37,7 @@ void Timer::Deactivate() {
 void Timer::Update() {
   if (active) {
     if (GetTime() - startTime >= duration) {
+      callback();
       Deactivate();
     }
   }
