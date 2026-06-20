@@ -1,11 +1,9 @@
 #include "game.h"
-#include "raylib.h"
 #include <limits.h>
-//#include <iostream>
 
 Game::Game() {
-  // Using lamba to make a copy of SpawnMeteors() and call it instead of only returning void to Timer()
-  meteorTimer = Timer(3, [=]{SpawnMeteors();}, true, true);
+  // Using lambda to make a copy of SpawnMeteors() and call it instead of only returning invalid void type to Timer()
+  meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
 }
 
 Game::~Game() {
@@ -24,9 +22,9 @@ void Game::Draw() {
     }
   }
 
-  for (auto& met: meteors) {
-    met.Draw();
-    met.Move(GetFrameTime());
+  for (auto& meteor: meteors) {
+    meteor.Draw();
+    meteor.Update(GetFrameTime());
   }
 }
 
@@ -57,7 +55,16 @@ void Game::SpawnMeteors() {
   Model meteor = LoadModelFromMesh(GenMeshSphere(GetRandomFloat(0.6, 1.5), 8, 8));
   Texture2D texture = LoadTextureFromImage(GenImageChecked(2, 2, 1, 1, RED, GREEN));
   SetMaterialTexture(&meteor.materials[0], MATERIAL_MAP_DIFFUSE, texture);
-  Models meteorObj = Models(meteor, (Vector3){(float)GetRandomValue(-6, 7), 0, -5}, Vector3(), 0, 1, {0, 0, 1});
+
+  /* Randomized rotationAxis
+  Vector3 rotAxis = {(float)GetRandomValue(0, 1), (float)GetRandomValue(0, 1), (float)GetRandomValue(0, 1)};
+  Models meteorObj = Models(meteor, (Vector3){(float)GetRandomValue(-6, 7), 0, -5}, 
+  (Vector3Equals(rotAxis, Vector3())) ? (Vector3){1, 1, 1} : rotAxis, 0, 1, {0, 0, 1});
+  */
+
+  Models meteorObj = Models(meteor, (Vector3){(float)GetRandomValue(-6, 7), 0, -5}, 
+  (Vector3){1, 1, 1}, 0, 1, {0, 0, 1}, true);
+
   meteors.push_back(meteorObj);
 }
 
