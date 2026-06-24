@@ -8,10 +8,10 @@ class Models {
     void Move(float deltaTime);
     void Update(float deltaTime);
     void Draw();
+    Model model;
     Vector3 position;
 
   private:
-    Model model;
     Vector3 rotationAxis;
     float rotationAngle;
     float speed;

@@ -1,4 +1,5 @@
 #include "game.h"
+#include "raymath.h"
 #include <limits.h>
 
 Game::Game() {
@@ -31,15 +32,16 @@ void Game::Draw() {
 void Game::Update() {
   HandleInput();
   meteorTimer.Update();
+  CheckCollisions();
 }
 
 void Game::HandleInput() {
   if (IsKeyDown(KEY_LEFT)) {
-    spaceship.MoveLeft();
+    if (spaceship.position.x > -2) spaceship.MoveLeft();
   }
 
   else if (IsKeyDown(KEY_RIGHT)) {
-    spaceship.MoveRight();
+    if (spaceship.position.x < 2.2) spaceship.MoveRight();
   }
 
   else if(IsKeyDown(KEY_SPACE)) {
@@ -69,7 +71,27 @@ void Game::SpawnMeteors() {
 }
 
 void Game::CheckCollisions() {
+  // player and meteor
+  for (auto& meteor: meteors) {
+    if (CheckCollisionSpheres(spaceship.position, 0.8, meteor.position, GetRandomFloat(0.6, 1.5))) {
+      //CloseWindow();
+    }
+  }
 
+  // laser and meteor
+  for (auto& laser: spaceship.lasers) {
+    for (auto& meteor: meteors) {
+      BoundingBox laserBoundingBox = GetMeshBoundingBox(laser.model.meshes[0]);
+      BoundingBox collisionBoundingBox = BoundingBox(
+        {Vector3Add(laserBoundingBox.min, laser.position), Vector3Add(laserBoundingBox.max, laser.position)}
+      );
+
+      if (CheckCollisionBoxSphere(collisionBoundingBox, meteor.position, GetRandomFloat(0.6, 1.5))) {
+        // destroy meteor, play flash shader and sfx, add to score
+        
+      }
+    }
+  }
 }
 
 void Game::HandleScore() {

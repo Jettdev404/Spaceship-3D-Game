@@ -11,12 +11,12 @@ class Spaceship {
     void MoveLeft();
     void MoveRight();
     void FireLaser();
+    Vector3 position;
     std::vector<Models> lasers;
 
   private:
     Model player;
     Model laser;
-    Vector3 position;
     float moveSpeed;
     float lastFireTime;
 };
