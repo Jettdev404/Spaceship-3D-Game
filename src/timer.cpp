@@ -4,13 +4,13 @@ Timer::Timer() {
 
 }
 
-Timer::Timer(int duration, std::function<void()> callback, bool repeat, bool autoStart) {
+Timer::Timer(float duration, std::function<void()> callback, bool repeat, bool autoStart) {
   this->duration = duration;
   startTime = 0;
   active = false;
   this->repeat = repeat;
   this->autoStart = autoStart;
-  this-> callback = callback;
+  this->callback = callback;
 
   if (autoStart) {
     Activate();

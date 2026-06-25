@@ -1,10 +1,12 @@
 #include "game.h"
 #include "raymath.h"
 #include <limits.h>
+#include <algorithm>
 
 Game::Game() {
   // Using lambda to make a copy of SpawnMeteors() and call it instead of only returning invalid void type to Timer()
   meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
+  meteorDeathTimer = Timer(0.25, [=]{DestroyMeteor();}, false, false);
 }
 
 Game::~Game() {
@@ -32,6 +34,7 @@ void Game::Draw() {
 void Game::Update() {
   HandleInput();
   meteorTimer.Update();
+  meteorDeathTimer.Update();
   CheckCollisions();
 }
 
@@ -87,11 +90,22 @@ void Game::CheckCollisions() {
       );
 
       if (CheckCollisionBoxSphere(collisionBoundingBox, meteor.position, GetRandomFloat(0.6, 1.5))) {
-        // destroy meteor, play flash shader and sfx, add to score
-        
+        // mark laser and meteor for deletion, play flash shader, sfx, and add to score
+        laser.active = false;
+        spaceship.lasers.erase(std::remove_if(spaceship.lasers.begin(), spaceship.lasers.end(), 
+        [](const Models& laser) { return !laser.active; }), spaceship.lasers.end());
+
+        meteor.active = false;
+        meteorDeathTimer.Activate();
       }
     }
   }
+}
+
+void Game::DestroyMeteor() {
+  // if meteor is not active, remove it from vector
+  meteors.erase(std::remove_if(meteors.begin(), meteors.end(), 
+  [](const Models& meteor) { return !meteor.active; }), meteors.end());
 }
 
 void Game::HandleScore() {

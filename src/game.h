@@ -13,12 +13,14 @@ class Game {
     void Update();
     void HandleInput();
     void HandleScore();
-    void SpawnMeteors();
-    void CheckCollisions();
     float GetRandomFloat(float min, float max);
 
   private:
     Spaceship spaceship;
     std::vector<Models> meteors;
     Timer meteorTimer;
+    Timer meteorDeathTimer;
+    void SpawnMeteors();
+    void CheckCollisions();
+    void DestroyMeteor();
 };

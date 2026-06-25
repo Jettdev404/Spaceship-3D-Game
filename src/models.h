@@ -10,6 +10,7 @@ class Models {
     void Draw();
     Model model;
     Vector3 position;
+    bool active;
 
   private:
     Vector3 rotationAxis;
