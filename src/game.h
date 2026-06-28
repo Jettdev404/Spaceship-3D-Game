@@ -12,7 +12,7 @@ class Game {
     void Draw();
     void Update();
     void HandleInput();
-    void HandleScore();
+    void DrawScore();
     float GetRandomFloat(float min, float max);
 
   private:
@@ -22,6 +22,7 @@ class Game {
     Timer meteorDeathTimer;
     Shader flashShader;
     int shaderLocation;
+    int score;
     void SpawnMeteors();
     void CheckCollisions();
     void DestroyMeteor();

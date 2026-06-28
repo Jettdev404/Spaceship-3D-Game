@@ -5,7 +5,7 @@
 #include <algorithm>
 
 Game::Game() {
-  // Using lambda to make a copy of SpawnMeteors() and call it instead of only returning invalid void type to Timer()
+  score = 0;
   meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
   meteorDeathTimer = Timer(0.25, [=]{DestroyMeteor();}, false, false);
   flashShader = LoadShader(0, TextFormat("src/shaders/flash.fs"));
@@ -102,6 +102,7 @@ void Game::CheckCollisions() {
         meteorDeathTimer.Activate();
         meteor.model.materials[0].shader = flashShader;
         SetShaderValue(flashShader, shaderLocation, (float[2]){ 1, 0 }, SHADER_UNIFORM_VEC2);
+        score += 5;
       }
     }
   }
@@ -113,6 +114,6 @@ void Game::DestroyMeteor() {
   [](const Models& meteor) { return !meteor.active; }), meteors.end());
 }
 
-void Game::HandleScore() {
-
+void Game::DrawScore() {
+  DrawText(TextFormat("Score: %d", score), GetScreenWidth() - 150, GetScreenHeight() - 430, 28, BLACK);
 }
