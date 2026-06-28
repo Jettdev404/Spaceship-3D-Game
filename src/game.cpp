@@ -1,4 +1,5 @@
 #include "game.h"
+#include "raylib.h"
 #include "raymath.h"
 #include <limits.h>
 #include <algorithm>
@@ -7,6 +8,8 @@ Game::Game() {
   // Using lambda to make a copy of SpawnMeteors() and call it instead of only returning invalid void type to Timer()
   meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
   meteorDeathTimer = Timer(0.25, [=]{DestroyMeteor();}, false, false);
+  flashShader = LoadShader(0, TextFormat("src/shaders/flash.fs"));
+  shaderLocation = GetShaderLocation(flashShader, "flash");
 }
 
 Game::~Game() {
@@ -27,7 +30,7 @@ void Game::Draw() {
 
   for (auto& meteor: meteors) {
     meteor.Draw();
-    meteor.Update(GetFrameTime());
+    if (meteor.active) meteor.Update(GetFrameTime());
   }
 }
 
@@ -97,6 +100,8 @@ void Game::CheckCollisions() {
 
         meteor.active = false;
         meteorDeathTimer.Activate();
+        meteor.model.materials[0].shader = flashShader;
+        SetShaderValue(flashShader, shaderLocation, (float[2]){ 1, 0 }, SHADER_UNIFORM_VEC2);
       }
     }
   }

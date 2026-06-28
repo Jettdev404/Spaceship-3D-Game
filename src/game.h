@@ -20,6 +20,8 @@ class Game {
     std::vector<Models> meteors;
     Timer meteorTimer;
     Timer meteorDeathTimer;
+    Shader flashShader;
+    int shaderLocation;
     void SpawnMeteors();
     void CheckCollisions();
     void DestroyMeteor();
