@@ -1,11 +1,11 @@
 #include "game.h"
-#include "raylib.h"
 #include "raymath.h"
 #include <limits.h>
 #include <algorithm>
 
 Game::Game() {
   score = 0;
+  gameOver = false;
   meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
   meteorDeathTimer = Timer(0.25, [=]{DestroyMeteor();}, false, false);
   flashShader = LoadShader(0, TextFormat("src/shaders/flash.fs"));
@@ -35,10 +35,12 @@ void Game::Draw() {
 }
 
 void Game::Update() {
-  HandleInput();
-  meteorTimer.Update();
-  meteorDeathTimer.Update();
-  CheckCollisions();
+  if (!gameOver) {
+    HandleInput();
+    meteorTimer.Update();
+    meteorDeathTimer.Update();
+    CheckCollisions();
+  }
 }
 
 void Game::HandleInput() {
@@ -80,7 +82,7 @@ void Game::CheckCollisions() {
   // player and meteor
   for (auto& meteor: meteors) {
     if (CheckCollisionSpheres(spaceship.position, 0.8, meteor.position, GetRandomFloat(0.6, 1.5))) {
-      //CloseWindow();
+      gameOver = true;
     }
   }
 
@@ -116,4 +118,13 @@ void Game::DestroyMeteor() {
 
 void Game::DrawScore() {
   DrawText(TextFormat("Score: %d", score), GetScreenWidth() - 150, GetScreenHeight() - 430, 28, BLACK);
+}
+
+void Game::GameOver() {
+  if (gameOver) {
+    if (IsKeyDown(KEY_ENTER)) {
+      gameOver = false;
+    }
+    DrawText("Game Over", GetScreenWidth() / 2 - 40, GetScreenHeight() / 2 - 20, 36, RED);
+  }
 }

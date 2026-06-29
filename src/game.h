@@ -13,7 +13,9 @@ class Game {
     void Update();
     void HandleInput();
     void DrawScore();
+    void GameOver();
     float GetRandomFloat(float min, float max);
+    bool gameOver;
 
   private:
     Spaceship spaceship;

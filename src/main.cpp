@@ -28,6 +28,7 @@ int main() {
 
         EndMode3D();
         game.DrawScore();
+        game.GameOver();
         EndDrawing();
     }
 
