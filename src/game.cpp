@@ -5,7 +5,7 @@
 
 Game::Game() {
   score = 0;
-  gameOver = false;
+  isGameOver = false;
   meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
   meteorDeathTimer = Timer(0.25, [=]{DestroyMeteor();}, false, false);
   flashShader = LoadShader(0, TextFormat("src/shaders/flash.fs"));
@@ -13,7 +13,7 @@ Game::Game() {
 }
 
 Game::~Game() {
-
+  
 }
 
 void Game::Draw() {
@@ -35,7 +35,7 @@ void Game::Draw() {
 }
 
 void Game::Update() {
-  if (!gameOver) {
+  if (!isGameOver) {
     HandleInput();
     meteorTimer.Update();
     meteorDeathTimer.Update();
@@ -82,7 +82,7 @@ void Game::CheckCollisions() {
   // player and meteor
   for (auto& meteor: meteors) {
     if (CheckCollisionSpheres(spaceship.position, 0.8, meteor.position, GetRandomFloat(0.6, 1.5))) {
-      gameOver = true;
+      isGameOver = true;
     }
   }
 
@@ -120,11 +120,20 @@ void Game::DrawScore() {
   DrawText(TextFormat("Score: %d", score), GetScreenWidth() - 150, GetScreenHeight() - 430, 28, BLACK);
 }
 
-void Game::GameOver() {
-  if (gameOver) {
+void Game::DrawGameOver() {
+  if (isGameOver) {
     if (IsKeyDown(KEY_ENTER)) {
-      gameOver = false;
+      Reset();
     }
-    DrawText("Game Over", GetScreenWidth() / 2 - 40, GetScreenHeight() / 2 - 20, 36, RED);
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), BLACK);
+    DrawText("Game Over", GetScreenWidth() / 2 - 90, GetScreenHeight() / 2 - 150, 36, RED);
+    DrawText("Press Enter to Retry", GetScreenWidth() / 2 - 180, GetScreenHeight() / 2, 36, RED);
   }
+}
+
+void Game::Reset() {
+  isGameOver = false;
+  spaceship.position = {0, 0, 0};
+  meteors.clear();
+  score = 0;
 }

@@ -13,9 +13,8 @@ class Game {
     void Update();
     void HandleInput();
     void DrawScore();
-    void GameOver();
+    void DrawGameOver();
     float GetRandomFloat(float min, float max);
-    bool gameOver;
 
   private:
     Spaceship spaceship;
@@ -25,7 +24,9 @@ class Game {
     Shader flashShader;
     int shaderLocation;
     int score;
+    bool isGameOver;
     void SpawnMeteors();
     void CheckCollisions();
     void DestroyMeteor();
+    void Reset();
 };

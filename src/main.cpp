@@ -5,7 +5,7 @@ int main() {
     const int SCREEN_WIDTH = 800;
     const int SCREEN_HEIGHT = 450;
 
-    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Title");
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Spaceship 3D");
     SetTargetFPS(60);
 
     Game game;
@@ -28,7 +28,7 @@ int main() {
 
         EndMode3D();
         game.DrawScore();
-        game.GameOver();
+        game.DrawGameOver();
         EndDrawing();
     }
 
