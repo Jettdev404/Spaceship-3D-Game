@@ -19,4 +19,5 @@ class Spaceship {
     Model laser;
     float moveSpeed;
     float lastFireTime;
+    Sound laserSound;
 };

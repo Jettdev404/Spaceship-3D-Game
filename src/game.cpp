@@ -4,6 +4,11 @@
 #include <algorithm>
 
 Game::Game() {
+  InitAudioDevice();
+  music = LoadMusicStream("src/audio/retro-game-music.wav");
+  PlayMusicStream(music);
+  explosionSound = LoadSound("src/audio/explosion.wav");
+  gameOverSound = LoadSound("src/audio/game-over.wav");
   score = 0;
   isGameOver = false;
   meteorTimer = Timer(1, [=]{SpawnMeteors();}, true, true);
@@ -13,7 +18,10 @@ Game::Game() {
 }
 
 Game::~Game() {
-  
+  UnloadMusicStream(music);
+  UnloadSound(explosionSound);
+  UnloadSound(gameOverSound);
+  CloseAudioDevice();
 }
 
 void Game::Draw() {
@@ -83,6 +91,7 @@ void Game::CheckCollisions() {
   for (auto& meteor: meteors) {
     if (CheckCollisionSpheres(spaceship.position, 0.8, meteor.position, GetRandomFloat(0.6, 1.5))) {
       isGameOver = true;
+      PlaySound(gameOverSound);
     }
   }
 
@@ -102,6 +111,7 @@ void Game::CheckCollisions() {
 
         meteor.active = false;
         meteorDeathTimer.Activate();
+        PlaySound(explosionSound);
         meteor.model.materials[0].shader = flashShader;
         SetShaderValue(flashShader, shaderLocation, (float[2]){ 1, 0 }, SHADER_UNIFORM_VEC2);
         score += 5;
@@ -122,6 +132,9 @@ void Game::DrawScore() {
 
 void Game::DrawGameOver() {
   if (isGameOver) {
+    // Reset music and play it when game restarts
+    StopMusicStream(music);
+    PlayMusicStream(music);
     if (IsKeyDown(KEY_ENTER)) {
       Reset();
     }

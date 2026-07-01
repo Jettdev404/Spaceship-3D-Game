@@ -15,6 +15,7 @@ class Game {
     void DrawScore();
     void DrawGameOver();
     float GetRandomFloat(float min, float max);
+    Music music;
 
   private:
     Spaceship spaceship;
@@ -25,6 +26,8 @@ class Game {
     int shaderLocation;
     int score;
     bool isGameOver;
+    Sound explosionSound;
+    Sound gameOverSound;
     void SpawnMeteors();
     void CheckCollisions();
     void DestroyMeteor();

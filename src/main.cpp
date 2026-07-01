@@ -18,6 +18,7 @@ int main() {
     camera.projection = CAMERA_PERSPECTIVE;
 
     while (!WindowShouldClose()) {
+        UpdateMusicStream(game.music);
         BeginDrawing();
         ClearBackground(WHITE);
 
